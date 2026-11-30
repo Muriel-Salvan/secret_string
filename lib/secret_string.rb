@@ -4,9 +4,7 @@ require 'secret_string/core_extensions/string'
 
 # Protect sensitive data in Strings by erasing it from memory when not needed anymore.
 class SecretString
-
   class << self
-
     # Securely erase a String from memory
     #
     # Parameters::
@@ -38,7 +36,6 @@ class SecretString
         secret_string.erase
       end
     end
-
   end
 
   # Constructor
@@ -82,5 +79,4 @@ class SecretString
   def erase
     SecretString.erase(@str)
   end
-
 end

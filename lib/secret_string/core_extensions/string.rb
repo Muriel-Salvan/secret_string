@@ -1,11 +1,9 @@
 class SecretString
-
+  # Module defining standard and core Ruby integrations
   module CoreExtensions
-
     # Make sure a String can be used as a SecretString.
     # This helps in avoiding code like "if my_str.is_a?(SecretString)" to access to its content.
     module String
-
       # Return the unprotected String
       #
       # Result::
@@ -32,11 +30,11 @@ class SecretString
           super
         end
       end
-
     end
-
   end
-
 end
 
-String.prepend SecretString::CoreExtensions::String
+# Ruby core String class, extended to be usable as a SecretString.
+class String
+  prepend SecretString::CoreExtensions::String
+end

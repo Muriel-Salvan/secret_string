@@ -1,7 +1,5 @@
 describe SecretString do
-
   context 'with a silenced string' do
-
     subject(:secret) { described_class.new('MySecret', silenced_str: 'SilencedString') }
 
     it 'silences using to_s' do
@@ -26,7 +24,7 @@ describe SecretString do
     end
 
     it 'matches correctly with a string having the same content' do
-      expect(secret).to match(/Secret/)
+      expect(secret.match(/Secret/)).not_to be_nil
     end
 
     it 'matches correctly using the =~ operator with a string having the same content' do
@@ -36,19 +34,15 @@ describe SecretString do
     it 'reports the correct size' do
       expect(secret.size).to eq 'MySecret'.size
     end
-
   end
 
   context 'with a silenced frozen string' do
-
     it 'fails to initialize a secret string frozen' do
       expect { described_class.new('MySecret'.freeze, silenced_str: 'SilencedString') }.to raise_error 'Can\'t silence a frozen string'
     end
-
   end
 
   describe 'erase' do
-
     it 'erases a String' do
       str = 'MySecret'
       described_class.erase(str)
@@ -59,11 +53,9 @@ describe SecretString do
       str = 'MySecret'.freeze
       expect { described_class.erase(str) }.to raise_error 'Can\'t erase a frozen string'
     end
-
   end
 
   describe 'protect' do
-
     it 'protects a String' do
       str = 'MySecret'
       described_class.protect(str, silenced_str: 'SilencedString') do |secret_string|
@@ -84,7 +76,5 @@ describe SecretString do
       end.to raise_error 'Can\'t protect a frozen string'
       expect(called).to be false
     end
-
   end
-
 end

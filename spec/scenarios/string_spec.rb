@@ -1,5 +1,4 @@
 describe String do
-
   it 'implements the same API as SecretString: to_unprotected' do
     expect('MySecret'.to_unprotected).to eq 'MySecret'
   end
@@ -14,5 +13,4 @@ describe String do
     str = 'MySecret'
     expect(str).to eq SecretString.new('MySecret', silenced_str: 'SilencedString')
   end
-
 end
