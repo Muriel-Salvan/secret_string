@@ -4,10 +4,7 @@ class SecretString
     # Make sure a String can be used as a SecretString.
     # This helps in avoiding code like "if my_str.is_a?(SecretString)" to access to its content.
     module String
-      # Return the unprotected String
-      #
-      # Result::
-      # * String: Unprotected string
+      # @return [String] Unprotected string
       def to_unprotected
         self
       end
@@ -19,10 +16,8 @@ class SecretString
 
       # Compare the String with another object
       #
-      # Parameters::
-      # * *other* (Object): Other object
-      # Result::
-      # * Boolean: Are objects equal?
+      # @param [Object] other Other object
+      # @return [Boolean] Are objects equal?
       def ==(other)
         if other.is_a?(SecretString)
           other == self
