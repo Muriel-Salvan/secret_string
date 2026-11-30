@@ -1,3 +1,15 @@
+# [v1.1.3](https://github.com/Muriel-Salvan/secret_string/compare/v1.1.2...v1.1.3) (2026-11-30 17:32:20)
+
+## Global changes
+### Patches
+
+* [chore(ci): upgrade to Ruby 4, modernize workflows and update lint configuration](https://github.com/Muriel-Salvan/secret_string/commit/355b5664b123f46796b3f2c14f3fe8a4895a34ea)
+
+## Changes for ci
+### Patches
+
+* [chore(ci): upgrade to Ruby 4, modernize workflows and update lint configuration](https://github.com/Muriel-Salvan/secret_string/commit/355b5664b123f46796b3f2c14f3fe8a4895a34ea)
+
 # [v1.1.2](https://github.com/Muriel-Salvan/secret_string/compare/v1.1.1...v1.1.2) (2022-12-31 11:23:01)
 
 ### Patches
