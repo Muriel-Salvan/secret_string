@@ -4,13 +4,10 @@ require 'secret_string/core_extensions/string'
 
 # Protect sensitive data in Strings by erasing it from memory when not needed anymore.
 class SecretString
-
   class << self
-
     # Securely erase a String from memory
     #
-    # Parameters::
-    # * *secret* (String): The secret to erase from memory
+    # @param [String] secret The secret to erase from memory
     def erase(secret)
       raise 'Can\'t erase a frozen string' if secret.frozen?
 
@@ -22,12 +19,9 @@ class SecretString
     # Protect a String by giving access only to a secured version of it.
     # Make sure the String will be erased at the end of its access.
     #
-    # Parameters::
-    # * *str* (String): String to protect, unfrozen
-    # * *silenced_str* (String): The protected representation of this string [default: 'XXXXX']
-    # * Proc: Code called with the string secured
-    #   * Parameters::
-    #     * *secretstring* (SecretString): The secret string
+    # @param [String] str String to protect, unfrozen
+    # @param [String] silenced_str The protected representation of this string
+    # @yieldparam [SecretString] secret_string The secret string
     def protect(str, silenced_str: 'XXXXX')
       raise 'Can\'t protect a frozen string' if str.frozen?
 
@@ -38,14 +32,12 @@ class SecretString
         secret_string.erase
       end
     end
-
   end
 
   # Constructor
   #
-  # Parameters::
-  # * *str* (String): The original string to protect, unfrozen
-  # * *silenced_str* (String): The silenced representation of this string [default: 'XXXXX']
+  # @param [String] str The original string to protect, unfrozen
+  # @param [String] silenced_str The silenced representation of this string
   def initialize(str, silenced_str: 'XXXXX')
     raise 'Can\'t silence a frozen string' if str.frozen?
 
@@ -70,10 +62,7 @@ class SecretString
     size
   ]
 
-  # Return the unprotected String
-  #
-  # Result::
-  # * String: Unprotected string
+  # @return [String] Unprotected string
   def to_unprotected
     @str
   end
@@ -82,5 +71,4 @@ class SecretString
   def erase
     SecretString.erase(@str)
   end
-
 end

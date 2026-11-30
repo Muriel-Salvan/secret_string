@@ -1,46 +1,14 @@
-require: rubocop-rspec
+plugins: rubocop-rspec
 
 AllCops:
-  TargetRubyVersion: 3.1
   NewCops: enable
-  Exclude:
-    # Bundler-generated files
-    - 'vendor/**/*'
 
 # Limiting line length causes often less readable code.
 # Cop supports --auto-correct.
 # Configuration parameters: AutoCorrect, AllowHeredoc, AllowURI, URISchemes, IgnoreCopDirectives, IgnoredPatterns.
 # URISchemes: http, https
 Layout/LineLength:
-  Enabled: false
-
-# Method chaining is more readable with trailing dots.
-# Cop supports --auto-correct.
-# Configuration parameters: EnforcedStyle.
-# SupportedStyles: leading, trailing
-Layout/DotPosition:
-  EnforcedStyle: trailing
-
-# Empty lines around blocks is more readable for RSpec contexts
-# Cop supports --auto-correct.
-# Configuration parameters: EnforcedStyle.
-# SupportedStyles: empty_lines, no_empty_lines
-Layout/EmptyLinesAroundBlockBody:
-  Enabled: false
-
-# Empty lines around class bodies is more readable
-# Cop supports --auto-correct.
-# Configuration parameters: EnforcedStyle.
-# SupportedStyles: empty_lines, empty_lines_except_namespace, empty_lines_special, no_empty_lines, beginning_only, ending_only
-Layout/EmptyLinesAroundClassBody:
-  EnforcedStyle: empty_lines
-
-# Empty lines around module bodies is more readable
-# Cop supports --auto-correct.
-# Configuration parameters: EnforcedStyle.
-# SupportedStyles: empty_lines, empty_lines_except_namespace, empty_lines_special, no_empty_lines
-Layout/EmptyLinesAroundModuleBody:
-  EnforcedStyle: empty_lines
+  Max: 160
 
 # Prefer clean indentation in method chaining
 # Cop supports --auto-correct.
@@ -49,11 +17,12 @@ Layout/EmptyLinesAroundModuleBody:
 Layout/MultilineMethodCallIndentation:
   EnforcedStyle: indented
 
-# Trailing whitespaces are allowed in heredocs.
+# Multi-line chaining should be indented in a simple way
 # Cop supports --auto-correct.
-# Configuration parameters: AllowInHeredoc.
-Layout/TrailingWhitespace:
-  AllowInHeredoc: true
+# Configuration parameters: EnforcedStyle, IndentationWidth.
+# SupportedStyles: aligned, indented
+Layout/MultilineOperationIndentation:
+  EnforcedStyle: indented
 
 # Complexity metrics are not mandatory
 # Configuration parameters: IgnoredMethods, CountRepeatedAttributes.
@@ -105,6 +74,30 @@ Naming/VariableNumber:
     - ipv4
     - net0
 
+# Global tests are not linked to a given class/module, so skip this cop for them.
+# Configuration parameters: IgnoredMetadata.
+RSpec/DescribeClass:
+  Exclude:
+    - spec/scenarios/code_quality_spec.rb
+    - spec/scenarios/documentation_spec.rb
+    - spec/scenarios/packaging_spec.rb
+
+# Examples can be complex and limiting them might produce useless methods calls complexity
+# Configuration parameters: CountAsOne.
+RSpec/ExampleLength:
+  Enabled: false
+
+# Multiple expectations serve in checking a feature as a whole, and removes the performance hit of re-instantiating subjects between test cases.
+RSpec/MultipleExpectations:
+  Enabled: false
+
+# Empty methods on 2 lines are more readable
+# Cop supports --auto-correct.
+# Configuration parameters: EnforcedStyle.
+# SupportedStyles: compact, expanded
+Style/EmptyMethod:
+  EnforcedStyle: expanded
+
 # Don't plague files with pre-processor directives
 # Cop supports --auto-correct.
 # Configuration parameters: EnforcedStyle.
@@ -123,23 +116,15 @@ Style/MultilineBlockChain:
 Style/MutableConstant:
   Enabled: false
 
+# Reopening Ruby core classes is intended in core extension files
+# Configuration parameters: AllowedClasses.
+Style/OneClassPerFile:
+  AllowedClasses:
+    - String
+
 # Don't plague rescue clauses for standard errors
 # Cop supports --auto-correct.
 # Configuration parameters: EnforcedStyle.
 # SupportedStyles: implicit, explicit
 Style/RescueStandardError:
   EnforcedStyle: implicit
-
-# Multi-line chaining should be indented in a simple way
-# Cop supports --auto-correct.
-# Configuration parameters: EnforcedStyle, IndentationWidth.
-# SupportedStyles: aligned, indented
-Layout/MultilineOperationIndentation:
-  EnforcedStyle: indented
-
-# Empty methods on 2 lines are more readable
-# Cop supports --auto-correct.
-# Configuration parameters: EnforcedStyle.
-# SupportedStyles: compact, expanded
-Style/EmptyMethod:
-  EnforcedStyle: expanded
