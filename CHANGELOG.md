@@ -1,3 +1,9 @@
+# [v1.1.5](https://github.com/Muriel-Salvan/secret_string/compare/v1.1.4...v1.1.5) (2026-12-02 17:53:36)
+
+### Patches
+
+* [chore: fix YARD @param tags and spec helper require](https://github.com/Muriel-Salvan/secret_string/commit/20b16e22cd7805a1c3c22b78214756f7efe7a60d)
+
 # [v1.1.4](https://github.com/Muriel-Salvan/secret_string/compare/v1.1.3...v1.1.4) (2026-12-02 17:37:32)
 
 ## Global changes
