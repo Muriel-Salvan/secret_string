@@ -1,3 +1,15 @@
+# [v1.1.4](https://github.com/Muriel-Salvan/secret_string/compare/v1.1.3...v1.1.4) (2026-12-02 17:37:32)
+
+## Global changes
+### Patches
+
+* [chore(release): restrict semantic-release to main branch](https://github.com/Muriel-Salvan/secret_string/commit/978dfc4acdb9f98cff5072739b7f9bf8982fec5e)
+
+## Changes for release
+### Patches
+
+* [chore(release): restrict semantic-release to main branch](https://github.com/Muriel-Salvan/secret_string/commit/978dfc4acdb9f98cff5072739b7f9bf8982fec5e)
+
 # [v1.1.3](https://github.com/Muriel-Salvan/secret_string/compare/v1.1.2...v1.1.3) (2026-11-30 17:32:20)
 
 ## Global changes
