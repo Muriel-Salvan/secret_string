@@ -7,7 +7,7 @@ class SecretString
   class << self
     # Securely erase a String from memory
     #
-    # @param [String] secret The secret to erase from memory
+    # @param secret [String] The secret to erase from memory
     def erase(secret)
       raise 'Can\'t erase a frozen string' if secret.frozen?
 
@@ -19,9 +19,9 @@ class SecretString
     # Protect a String by giving access only to a secured version of it.
     # Make sure the String will be erased at the end of its access.
     #
-    # @param [String] str String to protect, unfrozen
-    # @param [String] silenced_str The protected representation of this string
-    # @yieldparam [SecretString] secret_string The secret string
+    # @param str [String] String to protect, unfrozen
+    # @param silenced_str [String] The protected representation of this string
+    # @yieldparam secret_string [SecretString] The secret string
     def protect(str, silenced_str: 'XXXXX')
       raise 'Can\'t protect a frozen string' if str.frozen?
 
@@ -36,8 +36,8 @@ class SecretString
 
   # Constructor
   #
-  # @param [String] str The original string to protect, unfrozen
-  # @param [String] silenced_str The silenced representation of this string
+  # @param str [String] The original string to protect, unfrozen
+  # @param silenced_str [String] The silenced representation of this string
   def initialize(str, silenced_str: 'XXXXX')
     raise 'Can\'t silence a frozen string' if str.frozen?
 

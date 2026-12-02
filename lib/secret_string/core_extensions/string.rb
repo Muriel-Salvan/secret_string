@@ -16,7 +16,7 @@ class SecretString
 
       # Compare the String with another object
       #
-      # @param [Object] other Other object
+      # @param other [Object] Other object
       # @return [Boolean] Are objects equal?
       def ==(other)
         if other.is_a?(SecretString)
