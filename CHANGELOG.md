@@ -1,3 +1,15 @@
+# [v1.1.6](https://github.com/Muriel-Salvan/secret_string/compare/v1.1.5...v1.1.6) (2026-12-03 17:24:50)
+
+## Global changes
+### Patches
+
+* [chore(lint): add rubocop-yard plugin to RuboCop config](https://github.com/Muriel-Salvan/secret_string/commit/b7909c977ef6524a170c088affb5b15379cf3b98)
+
+## Changes for lint
+### Patches
+
+* [chore(lint): add rubocop-yard plugin to RuboCop config](https://github.com/Muriel-Salvan/secret_string/commit/b7909c977ef6524a170c088affb5b15379cf3b98)
+
 # [v1.1.5](https://github.com/Muriel-Salvan/secret_string/compare/v1.1.4...v1.1.5) (2026-12-02 17:53:36)
 
 ### Patches
